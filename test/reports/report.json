@@ -1,0 +1,72 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "login_01;verification-of-login-page",
+        "keyword": "Scenario",
+        "line": 5,
+        "name": "Verification of Login page",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 5607392499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 7,
+            "name": "\"standard_user\" is logged into Application",
+            "match": {
+              "location": "test\\steps\\login-steps.ts:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 225082399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 8,
+            "name": "User clicks on \"AddToCart\" button on \"homePage\"",
+            "match": {
+              "location": "test\\steps\\common-steps.ts:17"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 87316597
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 42791600
+            },
+            "embeddings": [
+              {
+                "data": "U3RhdHVzOiBQQVNTRUQuIER1cmF0aW9uOjVz",
+                "mime_type": "text/plain"
+              }
+            ]
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "login_01",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Login_01",
+    "tags": [],
+    "uri": "test\\features\\Login_01.feature"
+  }
+]

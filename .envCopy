@@ -1,0 +1,6 @@
+BASE_URL= https://www.saucedemo.com/v1/
+ENVIRONMENT= Dev
+PLAYWRIGHT_BROWSER= chromium
+PLAYWRIGHT_MODE= headless
+USER_USERNAME=standard_user
+USER_PASSWORD=secret_sauce

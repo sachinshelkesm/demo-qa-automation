@@ -1,0 +1,42 @@
+{
+  "name": "demo-qa-automation",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "cucumber:clean": "rimraf test/report/failedTest-screenshots/*.png  && npm rimraf test/videos/**/*.webm",
+    "cucumber": "cucumber-js",
+    "cucumber:video": "cross-env VIDEO_ENABLED=true cucumber-js --parallel 2",
+    "cucumber:headless": "cross-env PLAYWRIGHT_MODE=headless npm run cucumber",
+    "cucumber:all:headless": "cross-env PLAYWRIGHT_MODE=headless npm run cucumber test/features/**/*.feature",
+    "screenshot:all:headless": "npx playwright test test/screenshot-test/",
+    "screenshot:all": "npx playwright test --headed test/screenshot-test/",
+    "cucumber:all": "npm run cucumber test/features/**/*.feature && npm run cucumber:firefox",
+    "cucumber:all:video": "cross-env VIDEO_ENABLED=true npm run cucumber test/features/**/*.feature",
+    "cucumber:firefox": "cross-env process.env.PLAYWRIGHT_BROWSER=firefox npm run cucumber test/features/FF-Browser-testcase/FF-Browser-01.feature",
+    "cucumber:webkit": "cross-env BROWSER=webkit npm run cucumber",
+    "cucumber:all:firefox": "cross-env BROWSER=firefox npm run cucumber test/features/**/*.feature",
+    "cucumber:all:webkit": "cross-env BROWSER=webkit npm run cucumber test/features/**/*.feature",
+    "cucumber:report": "node cucumber.report.js",
+    "cucumber:tags": "npm run cucumber test/features/**/*.feature -- --tags",
+    "cucumber:debug": "set PWDEBUG=1 DEBUG=pw:api && npm run cucumber",
+    "cucumber:debug:firefox": "set PWDEBUG=1 DEBUG=pw:api && npm run cucumber:all:firefox",
+    "cucumber:debug:webkit": "set PWDEBUG=1 DEBUG=pw:api && npm run cucumber:all:webkit",
+    "cucumber:dry-run": "npm run cucumber test/features/**/*.feature --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.14.1",
+    "babel-install": "2.1.0",
+    "cucumber-html-reporter": "^7.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0"
+  }
+}
